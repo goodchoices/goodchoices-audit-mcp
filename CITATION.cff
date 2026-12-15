@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use goodchoices-audit-mcp in research or engineering evaluations, please cite this repository."
+title: "goodchoices-audit-mcp: Standalone Zero-Egress Local Decision Audit MCP Server"
+type: software
+version: "1.0.0"
+license: "Apache-2.0"
+authors:
+  - family-names: "De Marzi"
+    given-names: "Max"
+    affiliation: "GoodChoices.ai"
+repository-code: "https://github.com/goodchoices/goodchoices-audit-mcp"
+url: "https://goodchoices.ai"
+abstract: "Read-only stdio MCP server for SQL temporal leakage audits, ODR v1 validation, ECP bundle verification, and policy rule analysis."

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goodchoices-audit-mcp"
+version = "1.0.0"
+description = "Standalone zero-egress read-only MCP server for SQL temporal leakage audits, Open Decision Record v1 validation, Evidence-Carrying Policy verification, and policy rule analysis."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = []
+authors = [{ name = "GoodChoices.ai" }]
+keywords = ["mcp", "causal-inference", "temporal-leakage", "decision-intelligence", "sql-audit"]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=44.0"]
+
+[project.scripts]
+goodchoices-audit-mcp = "goodchoices_audit_mcp.server:main"
+
+[project.urls]
+Homepage = "https://goodchoices.ai/"
+Tools = "https://goodchoices.ai/tools"
+Playground = "https://goodchoices.ai/playground"
+
+[tool.setuptools.packages.find]
+include = ["goodchoices_audit_mcp*"]

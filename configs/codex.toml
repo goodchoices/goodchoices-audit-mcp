@@ -1,0 +1,3 @@
+[mcp_servers.goodchoices_audit]
+command = "python"
+args = ["-m", "goodchoices_audit_mcp", "--root", "."]

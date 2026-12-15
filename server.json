@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "ai.goodchoices/goodchoices-audit-mcp",
+  "description": "Zero-egress local read-only MCP server that audits SQL queries for temporal leakage, validates Open Decision Record v1 JSONL logs, verifies Evidence-Carrying Policy bundles, and checks policy rule complexity.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "repository": {
+    "url": "https://github.com/goodchoices/goodchoices-audit-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://goodchoices.ai/tools",
+  "transport": "stdio",
+  "readOnly": true,
+  "networkEgress": false,
+  "tools": [
+    "audit_sql_temporal_leakage",
+    "validate_odr_jsonl",
+    "verify_ecp_bundle",
+    "analyze_policy_rules"
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "goodchoices-audit-mcp",
+      "version": "1.0.0",
+      "published": false,
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--root",
+          "description": "Local workspace directory confining read-only file access."
+        }
+      ]
+    }
+  ]
+}

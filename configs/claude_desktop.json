@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "goodchoices-audit": {
+      "command": "python",
+      "args": ["-m", "goodchoices_audit_mcp", "--root", "/ABSOLUTE/PATH/TO/YOUR/WORKSPACE"]
+    }
+  }
+}
