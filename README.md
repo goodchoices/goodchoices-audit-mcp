@@ -2,7 +2,22 @@
 
 Apache-2.0 standalone stdio Model Context Protocol (MCP) server for local, zero-egress decision auditing inside AI coding agents (Claude Code, Cursor, Antigravity, Codex, and Windsurf).
 
-This package uses only the Python standard library by default (with optional `cryptography` for FIPS 204 ML-DSA-65 signature verification), makes zero outbound network calls, never runs shell commands, and confines every file read to `--root <workspace_dir>`.
+## ELI5: The problem in plain English
+
+AI coding agents write SQL queries and discount or retention rules fast, but they regularly introduce subtle bugs that corrupt analytics and pricing models:
+
+- Joining a table with `SELECT *` and accidentally pulling `canceled_at`, `refund_amount`, or `_fivetran_synced` into historical features (leaking the future).
+- Writing a join without an `ASOF` or `<=` point-in-time bound, so the query peeks at updated account statuses.
+- Stacking SQL `CASE WHEN` discount tiers where an earlier branch swallows a later rule, or omitting an `ELSE` fallback.
+
+`goodchoices-audit-mcp` connects to your local AI coding agent over stdio MCP so the agent checks your SQL, decision logs, rule trees, and signed policy bundles before you open a pull request.
+
+## Concrete gains for your team
+
+- **Catch time-travel SQL bugs before code review:** Flag `SELECT *`, post-decision columns, reversed timestamp comparisons (`feature_ts > decision_ts`), and missing point-in-time join bounds automatically inside your editor.
+- **Spot shadowed or conflicting business rules:** Audit SQL `CASE WHEN` expressions and JSON rule sets for dead branches, overlapping action conflicts, missing fallbacks, and rule complexity debt.
+- **Verify decision logs and policy bundles locally:** Validate Open Decision Record v1 JSONL logs and verify Evidence-Carrying Policy manifests, RFC-9162 Merkle proofs, and FIPS 204 ML-DSA-65 signatures offline.
+- **Safe for sensitive repositories:** The server uses the Python standard library by default (with optional `cryptography` for ML-DSA-65 signatures), makes zero outbound network calls, runs no shell commands, and confines every file read inside `--root <workspace_dir>`.
 
 ## Tools Exposed
 
@@ -24,14 +39,18 @@ pip install -e ".[crypto]"
 goodchoices-audit-mcp --root .
 ```
 
+Ready-to-use client configuration snippets are included under `configs/` for Antigravity (`configs/antigravity.json`), Claude Desktop (`configs/claude_desktop.json`), Codex (`configs/codex.toml`), and Cursor (`configs/cursor.json`).
+
 ## Security Guarantees
 
-- **Zero network egress:** No HTTP clients or sockets are imported or opened.
+- **Zero network egress:** The package imports and opens no HTTP clients or sockets.
 - **Strict workspace confinement:** Paths escaping `--root`, symlinks pointing outside `--root`, NUL bytes, and oversized payloads fail closed.
-- **No code execution:** `verify_ecp_bundle` hashes and parses artifacts statically without importing or executing untrusted bundle Python code.
+- **No dynamic code execution:** `verify_ecp_bundle` hashes and parses artifacts statically without importing or executing untrusted bundle Python code.
 
 ## Companion Resources
 
 - Browser tools (zero signup, client-side only): https://goodchoices.ai/tools
 - Interactive playground: https://goodchoices.ai/playground
 - Evidence-Carrying Policies specification: https://goodchoices.ai/evidence-carrying-policies
+
+License: Apache-2.0.
